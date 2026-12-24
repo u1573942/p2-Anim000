@@ -1,0 +1,6 @@
+numpy
+scipy
+edge-tts
+imageio-ffmpeg
+pillow
+# Only to pack new motions, animals or characters, see tools/pack_*.py

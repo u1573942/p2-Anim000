@@ -1,0 +1,14 @@
+// Test story: a small complete scene with walking, talking, an animal, a prop, a chase and an emotional close-up.
+import { story } from '../kit/story.js'; import { prop } from '../kit/props.js';
+import girl from '../data/cast/hana.vrm'; import boy from '../data/cast/yuto.vrm'; import dog from '../data/animals/shiba.glb';
+export default story({ title: 'The Letter in Spring', music: 'gentle',
+  cast: { hana: { file: girl, hair: '#8a4a3c', top: '#ffe9bd', bottom: '#4a6a9c', voice: 'en-US-AnaNeural', color: '#ffd0a0' }, yuto: { file: boy, hair: '#34406c', top: '#6fa8d8', voice: 'en-US-BrianNeural', color: '#a8d4ff' }, pochi: { animal: 'shiba', file: dog } },
+  places: { street: { tree: 'cherry' }, river: {} }, setup: ({ st }) => ({ letter: prop(st, 'letter') }),
+  shots: [
+    { id: 'open', place: 'street', time: 'morning', d: 4.2, run(s) { s.air('petals'); s.hana.go([[-.5, -1.3, -9], [5, -1.0, -2]]); s.pochi.go([[-.5, -.3, -8.4], [5, -.1, -1.5]]).wag(0, 5); s.cam({ pos: [.4, 1.0, 3.4], look: [-.2, 1.7, -8], fov: 40, move: 'rise' }); s.title('The Letter in Spring', { t: .8, d: 3, y: .3, size: 96 }); } },
+    { id: 'call', run(s) { s.air('petals'); s.hana.at(0, 0, 0).look(0, null).look(.7, [-3, 1.5, -2]).feel(.6, 'awe'); s.wait(.3); s.say('yuto', 'Hana! Wait!'); s.cam({ on: 'hana', size: 'bust', from: 18, move: 'push' }); } },
+    { id: 'run', d: 1.8, run(s) { s.air('petals'); s.yuto.go([[-.5, 0, -10], [2.6, 0, 3]], { gait: 'Jog_Fwd' }).feel(0, 'worry'); s.cam({ on: 'yuto', size: 'knee', from: 12, turn: true }); s.focus(0, 1.8, { color: '#ffffff', r: .5, k: .6 }); } },
+    { id: 'talk', run(s) { s.air('petals'); s.yuto.at(.55, 0, -90).hold(s.props.letter, 'right', { turn: [0, 0, 90] }); s.hana.at(-.55, 0, 90); s.pochi.at(-.1, -.75, 40).look(0, 'yuto').wag(.5, 6); s.wait(.2); const l = s.say('yuto', 'You dropped this. I ran all the way.', { mood: 'smile' }); s.yuto.gesture(l.s, l.e + 1, 'offer'); s.cam({ on: ['hana', 'yuto'], size: 'knee', from: 12, move: 'push' }); } },
+    { id: 'reply', run(s) { s.air('petals'); s.yuto.at(.55, 0, -90); s.hana.at(-.55, 0, 90).feel(0, 'shy').gesture(.2, 4, 'heart'); s.wait(.3); s.say('hana', 'You read it, didn’t you?', { mood: 'worry' }); s.cam({ on: 'hana', over: 'yuto', move: 'push' }); } },
+    { id: 'face', run(s) { s.air('petals'); s.yuto.at(.55, 0, -90).feel(0, 'shock').feel(1.2, 'joy'); s.hana.at(-.55, 0, 90); s.emote('yuto', '!', .15, .9); s.wait(1); s.say('yuto', 'Every word.'); s.cam({ on: 'yuto', size: 'face', from: -25 }); } },
+    { id: 'river', place: 'river', time: 'gold', d: 4.5, trans: ['fade', .5], run(s) { s.air('petals'); s.yuto.go([[-1, -3.4, .1], [5, 1.2, .1]]).look(0, 'hana'); s.hana.go([[-1, -2.6, .3], [5, 2.0, .3]]).look(0, 'yuto').feel(0, 'joy'); s.pochi.go([[-1, -1.75, .4], [5, 3.05, .4]]).wag(0, 5); s.cam({ track: 'hana', pos: [-1.65, 1.2, 9.2], look: [-1.65, 1.45, 0], fov: 34 }); } } ] });

@@ -1,0 +1,13 @@
+{
+ "name": "anime-film",
+ "private": true,
+ "type": "module",
+ "dependencies": {
+  "@fontsource-variable/figtree": "^5.0.0",
+  "esbuild": "^0.25.0",
+  "mediabunny": "^1.66.0",
+  "playwright": "^1.55.0",
+  "three": "^0.188.0",
+  "@pixiv/three-vrm": "^3.7.0"
+ }
+}
